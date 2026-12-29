@@ -5,7 +5,7 @@ export const site = {
   email: 'middleeast.eng.co@gmail.com',
   whatsapp: '', // مثال: 963900000000 (بدون + ومسافات)
   // معرف نموذج Formspree (سجّل مجاناً على formspree.io وانسخ الـ ID)
-  formspreeId: 'YOUR_FORMSPREE_ID',
+  formspreeId: 'xpprbnbb',
   social: {
     youtube: '',
     linkedin: '',
