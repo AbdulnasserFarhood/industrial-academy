@@ -1,0 +1,17 @@
+---
+import { site } from '../config/site';
+import { ui } from '../i18n/ar';
+import { url } from '../utils/url';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <p class="disclaimer"><strong>تنبيه:</strong> {ui.footer.disclaimer}</p>
+    <p>
+      البريد: <a href={`mailto:${site.email}`}>{site.email}</a>
+      {site.whatsapp && <> · <a href={`https://wa.me/${site.whatsapp}`}>واتساب</a></>}
+      · <a href={url('contact/')}>{ui.nav.contact}</a>
+    </p>
+    <div class="footer-bottom">© {year} {site.name}. {ui.footer.rights}.</div>
+  </div>
+</footer>

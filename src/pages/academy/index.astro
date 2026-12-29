@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { ui } from '../../i18n/ar';
+import { url } from '../../utils/url';
+
+const items = (await getCollection('academy')).sort((a, b) => a.data.order - b.data.order);
+const typeOrder = ['lesson', 'lecture', 'live', 'consultation'] as const;
+---
+<Base title={ui.academy.title} description={ui.academy.text}>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h1>{ui.academy.title}</h1>
+        <p>{ui.academy.text}</p>
+      </div>
+
+      {typeOrder.map((type) => {
+        const group = items.filter((i) => i.data.type === type);
+        if (group.length === 0) return null;
+        return (
+          <>
+            <h2 class="group-title">{ui.academy.types[type]}</h2>
+            <div class="grid">
+              {group.map((item) => (
+                <article class="card">
+                  {item.data.youtubeId ? (
+                    <iframe
+                      class="video"
+                      src={`https://www.youtube-nocookie.com/embed/${item.data.youtubeId}`}
+                      title={item.data.title}
+                      loading="lazy"
+                      allowfullscreen
+                    />
+                  ) : (
+                    <div class="placeholder">{ui.academy.comingSoon}</div>
+                  )}
+                  <h3>{item.data.title}</h3>
+                  <p>{item.data.description}</p>
+                </article>
+              ))}
+            </div>
+          </>
+        );
+      })}
+
+      <div class="card" style="margin-top:2.5rem;text-align:center">
+        <h3>هل عندك سؤال فني؟</h3>
+        <p style="margin:0 auto 1rem">قدّم طلب استشارة مجانية وسيرد عليك الفريق.</p>
+        <div class="actions" style="justify-content:center">
+          <a class="btn btn-primary" href={url('contact/')}>{ui.services.contactCta}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

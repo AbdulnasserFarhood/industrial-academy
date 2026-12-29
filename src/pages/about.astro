@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n/ar';
+---
+<Base title={ui.about.title}>
+  <section class="section">
+    <div class="container" style="max-width:820px">
+      <h1>{ui.about.title}</h1>
+      <p class="lead">{ui.about.p1}</p>
+      <p>{ui.about.p2}</p>
+    </div>
+  </section>
+</Base>

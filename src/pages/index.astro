@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { ui } from '../i18n/ar';
+import { url } from '../utils/url';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const whyItems = [
+  'خبرة فنية متخصصة في الصناعة والصيانة',
+  'استيراد القطع من أوروبا وتركيا والصين',
+  'تدريب وتأهيل باللغة العربية',
+];
+---
+<Base title={ui.nav.home}>
+  <section class="hero">
+    <div class="container">
+      <h1>{ui.home.heroTitle}</h1>
+      <p>{ui.home.heroText}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={url('services/')}>{ui.home.viewServices}</a>
+        <a class="btn btn-outline" href={url('contact/')}>{ui.home.freeConsult}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>{ui.home.chooseService}</h2>
+      </div>
+      <div class="grid">
+        {services.map((s, i) => (
+          <a class="card" href={url(`services/${s.id}/`)} style="color:inherit">
+            <div class="card-number">{i + 1}</div>
+            <h3>{s.data.title}</h3>
+            <p>{s.data.summary}</p>
+            <span class="more">{ui.services.detailsCta} ←</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head"><h2>{ui.home.whyTitle}</h2></div>
+      <div class="grid">
+        {whyItems.map((item) => (
+          <div class="card"><p style="color:var(--navy);font-weight:700;margin:0">{item}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card" style="text-align:center;padding:2.5rem">
+        <h2>{ui.home.academyTitle}</h2>
+        <p style="max-width:640px;margin:0 auto">{ui.home.academyText}</p>
+        <div class="actions" style="justify-content:center">
+          <a class="btn btn-primary" href={url('academy/')}>{ui.home.academyCta}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

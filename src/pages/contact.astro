@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../config/site';
+import { ui } from '../i18n/ar';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title={ui.contact.title}>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h1>{ui.contact.title}</h1>
+        <p>{ui.contact.text}</p>
+      </div>
+
+      <form class="form" action={`https://formspree.io/f/${site.formspreeId}`} method="POST">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">{ui.contact.name}</label>
+            <input id="name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="country">{ui.contact.country}</label>
+            <input id="country" name="country" type="text" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="phone">{ui.contact.phone}</label>
+            <input id="phone" name="phone" type="tel" dir="ltr" />
+          </div>
+          <div class="field">
+            <label for="service">{ui.contact.service}</label>
+            <select id="service" name="service" required>
+              <option value="">{ui.contact.selectService}</option>
+              {services.map((s) => <option value={s.id}>{s.data.title}</option>)}
+              <option value="other">{ui.contact.other}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">{ui.contact.message}</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+
+        <label class="consent">
+          <input type="checkbox" name="consent" value="yes" required />
+          <span>{ui.contact.consent}</span>
+        </label>
+
+        <input type="hidden" name="_subject" value="طلب استشارة جديد من الموقع" />
+        <button class="btn btn-primary" type="submit">{ui.contact.submit}</button>
+      </form>
+
+      <p style="text-align:center;margin-top:1.5rem;color:var(--muted)">
+        {ui.contact.emailAlt} <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+  </section>
+
+  <script>
+    // تعبئة حقل المجال تلقائياً إذا جاء الزائر من صفحة خدمة
+    const service = new URLSearchParams(window.location.search).get('service');
+    const select = document.getElementById('service') as HTMLSelectElement | null;
+    if (service && select) select.value = service;
+  </script>
+</Base>

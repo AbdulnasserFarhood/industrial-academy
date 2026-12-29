@@ -1,0 +1,31 @@
+---
+import { site } from '../config/site';
+import { ui } from '../i18n/ar';
+import { url } from '../utils/url';
+
+const links = [
+  { href: url(''), label: ui.nav.home },
+  { href: url('services/'), label: ui.nav.services },
+  { href: url('academy/'), label: ui.nav.academy },
+  { href: url('about/'), label: ui.nav.about },
+];
+const contact = { href: url('contact/'), label: ui.nav.contact };
+---
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={url('')}>{site.name}</a>
+
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a class="nav-cta" href={contact.href}>{contact.label}</a>
+    </nav>
+
+    <details class="menu-toggle">
+      <summary>القائمة</summary>
+      <nav class="mobile-nav" aria-label="القائمة على الجوال">
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        <a href={contact.href}>{contact.label}</a>
+      </nav>
+    </details>
+  </div>
+</header>

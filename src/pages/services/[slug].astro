@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { ui } from '../../i18n/ar';
+import { url } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title} description={entry.data.summary}>
+  <section class="section">
+    <div class="container">
+      <a href={url('services/')}>← {ui.services.back}</a>
+      <h1 style="margin-top:1rem">{entry.data.title}</h1>
+      <p class="lead">{entry.data.summary}</p>
+
+      <div class="service-sections" style="margin-top:2rem">
+        {entry.data.sections.map((sec) => (
+          <div class="service-block">
+            <h3>{sec.heading}</h3>
+            <ul>
+              {sec.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <div class="service-block" style="margin-top:1.2rem">
+        <Content />
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href={url(`contact/?service=${entry.id}`)}>{ui.services.contactCta}</a>
+      </div>
+    </div>
+  </section>
+</Base>
